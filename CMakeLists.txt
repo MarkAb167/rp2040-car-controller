@@ -19,7 +19,7 @@ set(sdkVersion 2.3.1)
 set(toolchainVersion 15_2_Rel1)
 set(picotoolVersion 2.3.1)
 set(picoVscode ${USERHOME}/.pico-sdk/cmake/pico-vscode.cmake)
-if (EXISTS ${picoVscode})
+if(EXISTS ${picoVscode})
     include(${picoVscode})
 endif()
 # ====================================================================================
@@ -35,7 +35,9 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(rp2040-car_controller rp2040-car_controller.c )
+add_executable(rp2040-car_controller
+    rp2040-car_controller.c
+    protocol/crcReviewing.c)
 
 pico_set_program_name(rp2040-car_controller "rp2040-car_controller")
 pico_set_program_version(rp2040-car_controller "0.1")
@@ -46,11 +48,11 @@ pico_enable_stdio_usb(rp2040-car_controller 1)
 
 # Add the standard library to the build
 target_link_libraries(rp2040-car_controller
-        pico_stdlib)
+    pico_stdlib)
 
 # Add the standard include files to the build
 target_include_directories(rp2040-car_controller PRIVATE
-        ${CMAKE_CURRENT_LIST_DIR}
+    ${CMAKE_CURRENT_LIST_DIR}
 )
 
 pico_add_extra_outputs(rp2040-car_controller)
