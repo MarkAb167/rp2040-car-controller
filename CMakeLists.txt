@@ -36,8 +36,12 @@ pico_sdk_init()
 # Add executable. Default name is the project name, version 0.1
 
 add_executable(rp2040-car_controller
-    rp2040-car_controller.c
-    protocol/crcReviewing.c)
+    main.c
+    protocol/crc.c
+    main_controller/head_controller.c
+    engine_controller/engine_controller.c
+    uart_controller/uart_controller.c
+    uart_controller/headers/uart_controller.h)
 
 pico_set_program_name(rp2040-car_controller "rp2040-car_controller")
 pico_set_program_version(rp2040-car_controller "0.1")
@@ -48,7 +52,8 @@ pico_enable_stdio_usb(rp2040-car_controller 1)
 
 # Add the standard library to the build
 target_link_libraries(rp2040-car_controller
-    pico_stdlib)
+    pico_stdlib
+    hardware_pwm)
 
 # Add the standard include files to the build
 target_include_directories(rp2040-car_controller PRIVATE
