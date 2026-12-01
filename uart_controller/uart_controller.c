@@ -22,6 +22,19 @@ input_frame *read_uart()
             if (is_readable(UART_ID))
             {
                 uint8_t checksum_list[INPUT_PAYLOAD_SIZE];
+                for (size_t i = 0; i < INPUT_PAYLOAD_SIZE; i++)
+                {
+                    if (is_readable(UART_ID))
+                    {
+                        checksum_list[i] = uart_getc(UART_ID);
+                    }
+                    else
+                    {
+                        inframe->state = STATE_FAILED;
+                        return inframe;
+                    }
+                }
+
                 if (is_readable(UART_ID))
                     if ((byte = uart_getc(UART_ID)) != crc(checksum_list, INPUT_PAYLOAD_SIZE))
                     {
@@ -31,10 +44,10 @@ input_frame *read_uart()
                     else
                     {
                         unsigned char *fieldp = (unsigned char *)inframe;
-                        *fieldp = STATE_OK;
+                        *(fieldp++) = STATE_OK;
                         for (size_t i = 0; i < INPUT_PAYLOAD_SIZE; i++)
                         {
-                            *fieldp++ = checksum_list[i];
+                            *(fieldp++) = checksum_list[i];
                         }
                         return inframe;
                     }
@@ -61,7 +74,7 @@ bool is_readable(uart_inst_t *id)
     if (uart_is_readable(id))
         return 1;
     else
-        return uart_is_readable_within_us(id, 20);
+        return uart_is_readable_within_us(id, 350);
 }
 
 int write_uart(uint8_t data)
