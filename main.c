@@ -4,6 +4,7 @@
 #include "hardware/uart.h"
 #include "hardware/pwm.h"
 #include "headers/gpio.h"
+#include "hardware/i2c.h"
 
 #define UART_ID uart1
 #define BAUD_RATE 115200
@@ -16,9 +17,17 @@ void init()
 {
     stdio_init_all();
     uart_init(UART_ID, BAUD_RATE);
+    i2c_init(OLED_I2C, 100000);
+
+    gpio_set_function(I2C1_SDA, GPIO_FUNC_I2C);
+    gpio_set_function(I2C1_SCL, GPIO_FUNC_I2C);
+
+    gpio_pull_up(I2C1_SDA);
+    gpio_pull_up(I2C1_SCL);
 
     gpio_set_function(UART_TX_PIN, GPIO_FUNC_UART);
     gpio_set_function(UART_RX_PIN, GPIO_FUNC_UART);
+
     gpio_set_function(MOTOR1_IN1, GPIO_FUNC_PWM);
     gpio_set_function(MOTOR1_IN2, GPIO_FUNC_PWM);
     gpio_set_function(MOTOR2_IN1, GPIO_FUNC_PWM);
@@ -50,6 +59,8 @@ void init()
     pwm_set_enabled(slice2, true);
     pwm_set_enabled(slice3, true);
 }
+
+
 
 int main()
 {

@@ -1,5 +1,7 @@
 #ifndef DEFINED
 #define DEFINED
+#define I2C1_SDA 2
+#define I2C1_SCL 3
 #define UART_TX_PIN 4
 #define UART_RX_PIN 5
 #define MOTOR1_IN1 8
