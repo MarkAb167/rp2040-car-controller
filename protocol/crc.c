@@ -13,7 +13,7 @@ uint8_t crc_8(const uint8_t *frames, size_t size)
             if (crc & 0x80)
                 crc = (crc << 1) ^ 0x07;
             else
-                crc << 1;
+                crc <<= 1;
         }    
         size--;
         frames++;
