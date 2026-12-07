@@ -1,5 +1,6 @@
 #ifndef DEFINED
 #define DEFINED
+#define OLED_I2C i2c1
 #define I2C1_SDA 2
 #define I2C1_SCL 3
 #define UART_TX_PIN 4

@@ -13,10 +13,13 @@ void run()
     uint8_t error_in_a_row_counter;
     uint8_t error_counter;
     uint8_t frames_counter;
+    uint32_t last_packet_time;
     while (1)
     {
         while ((instructions = read_uart()) == NULL)
-            ;
+            if ((time_us_32() - last_packet_time) >= 300000)
+                set_drivers(0, 0);    
+
         if (instructions->state == STATE_OK)
         {
             frames_counter++;
@@ -31,6 +34,7 @@ void run()
                 error_counter = 0;
             }
             set_drivers(instructions->motor0, instructions->motor1);
+            last_packet_time = time_us_32();
         }
 
         if (instructions->state == STATE_FAILED)
@@ -43,7 +47,7 @@ void run()
             }
             else
             {
-                //TODO display an error and handle it;
+                // TODO display an error and handle it;
             }
         }
     }
