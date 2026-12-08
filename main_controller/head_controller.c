@@ -1,7 +1,5 @@
-#include <stdio.h>
 #include "pico/stdlib.h"
-#include <stdlib.h>
-#include "uart_controller/headers/uart_controller.h"
+#include "headers/uart_controller.h"
 
 #define FAIL_COUNTER_MAXIMUM 5
 
@@ -34,6 +32,7 @@ void run()
                 error_counter = 0;
             }
             set_drivers(instructions->motor0, instructions->motor1);
+            //TODO button
             last_packet_time = time_us_32();
         }
 

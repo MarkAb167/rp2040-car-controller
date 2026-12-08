@@ -1,16 +1,11 @@
 #include <stdio.h>
-#include <stdint.h>
-#include "pico/stdlib.h"
-#include "hardware/uart.h"
-#include "hardware/pwm.h"
-#include "headers/gpio.h"
-#include "hardware/i2c.h"
+#include "headers/init.h"
 
 #define UART_ID uart1
 #define BAUD_RATE 115200
 
-
 uint8_t crc_8(uint8_t *frames, char size);
+uint check_oled_connection();
 void init();
 
 void init()
@@ -60,7 +55,10 @@ void init()
     pwm_set_enabled(slice3, true);
 }
 
-
+uint check_oled_connection()
+{
+    
+}
 
 int main()
 {

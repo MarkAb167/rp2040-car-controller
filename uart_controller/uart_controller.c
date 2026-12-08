@@ -1,7 +1,4 @@
-#include "pico/stdlib.h"
-#include "hardware/uart.h"
-#include <stdio.h>
-#include <stdlib.h>
+#include "headers/init.h"
 #include "headers/uart_controller.h"
 
 uint8_t crc(uint8_t *, size_t);

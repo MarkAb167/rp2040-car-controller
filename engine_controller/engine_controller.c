@@ -1,8 +1,4 @@
-#include <stdint.h>
-#include "pico/stdlib.h"
-#include <stdlib.h>
-#include "hardware/pwm.h"
-#include "headers/gpio.h"
+#include "headers/init.h"
 
 int set_drivers(uint8_t engine0, uint8_t engine1)
 {
